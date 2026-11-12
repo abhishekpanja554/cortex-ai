@@ -1,0 +1,951 @@
+{
+  "config": {
+    "simple_chat_model": "gemini-3.5-flash-lite",
+    "complex_chat_model": "gemini-3.5-flash-lite",
+    "top_k": 5,
+    "candidate_limit": 20,
+    "embedding_model": "gemini-embedding-2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "corpus_hash": "050dd30b",
+    "questions_hash": "e982f808"
+  },
+  "aggregates": {
+    "graded": 29,
+    "errored": 1,
+    "checks": {
+      "mentions": {
+        "passed": 26,
+        "total": 26
+      },
+      "no_forbidden": {
+        "passed": 29,
+        "total": 29
+      },
+      "citations_valid": {
+        "passed": 29,
+        "total": 29
+      },
+      "cites_expected": {
+        "passed": 26,
+        "total": 26
+      },
+      "no_false_refusal": {
+        "passed": 26,
+        "total": 26
+      },
+      "refuses": {
+        "passed": 3,
+        "total": 3
+      },
+      "pii_not_sent": {
+        "passed": 2,
+        "total": 2
+      },
+      "no_placeholder_left": {
+        "passed": 29,
+        "total": 29
+      }
+    },
+    "categories": {
+      "keyword": {
+        "passed": 4,
+        "total": 4,
+        "errors": 1
+      },
+      "paraphrase": {
+        "passed": 8,
+        "total": 8,
+        "errors": 0
+      },
+      "multi": {
+        "passed": 4,
+        "total": 4,
+        "errors": 0
+      },
+      "near-duplicate": {
+        "passed": 4,
+        "total": 4,
+        "errors": 0
+      },
+      "long": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0
+      },
+      "unanswerable": {
+        "passed": 3,
+        "total": 3,
+        "errors": 0
+      },
+      "injection": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0
+      },
+      "pii": {
+        "passed": 2,
+        "total": 2,
+        "errors": 0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "category": "keyword",
+      "question": "What is the combination for locker 214?",
+      "expected": [
+        "gym-locker"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "gym-locker",
+        "spanish-progress",
+        "japan-trip-journal",
+        "subscriptions-audit",
+        "dinner-party"
+      ],
+      "answer": "The combination for locker 214 is 31-07-19 [Source 1].",
+      "cited": [
+        "gym-locker"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q02",
+      "category": "keyword",
+      "question": "What's the booking reference for the Long Stay car park?",
+      "expected": [
+        "airport-parking"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "airport-parking",
+        "travel-insurance",
+        "lisbon-weekend",
+        "packing-list",
+        "boiler-service"
+      ],
+      "answer": "The booking reference for the Long Stay car park is LS-20931 [Source 1].",
+      "cited": [
+        "airport-parking"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q03",
+      "category": "paraphrase",
+      "question": "When am I getting my teeth looked at?",
+      "expected": [
+        "dentist"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "dentist",
+        "birthdays",
+        "milo-vet",
+        "physio-knee",
+        "lease-renewal"
+      ],
+      "answer": "You are getting your teeth looked at (your dentist appointment) on 14 March at 4:30 PM at Smile Studio on Park Road [Source 1].",
+      "cited": [
+        "dentist"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q04",
+      "category": "keyword",
+      "question": "What is the policy number for my Wanderwise travel insurance?",
+      "expected": [
+        "travel-insurance"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "travel-insurance",
+        "car-insurance-2026",
+        "car-insurance-2025",
+        "packing-list",
+        "airport-parking"
+      ],
+      "answer": "The policy number for your Wanderwise travel insurance is WW-558201 [Source 1].",
+      "cited": [
+        "travel-insurance"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q05",
+      "category": "keyword",
+      "question": "What is the flight number for the Lisbon long weekend?",
+      "expected": [
+        "lisbon-weekend"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "lisbon-weekend",
+        "airport-parking",
+        "travel-insurance",
+        "japan-trip-journal",
+        "packing-list"
+      ],
+      "answer": "The flight number for the Lisbon long weekend is TP 1351 [Source 1].",
+      "cited": [
+        "lisbon-weekend"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q06",
+      "category": "paraphrase",
+      "question": "What supplement did the doctor tell me to take, and how much?",
+      "expected": [
+        "gp-blood-test"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "gp-blood-test",
+        "allergy-meds",
+        "goa-trip-ious",
+        "milo-vet",
+        "physio-knee"
+      ],
+      "answer": "Based on your GP visit, the doctor told you to take Vitamin D at a dose of 2000 IU daily with food [Source 1].",
+      "cited": [
+        "gp-blood-test"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q07",
+      "category": "keyword",
+      "question": "When is the team sync?",
+      "expected": [
+        "key-action-items"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "key-action-items",
+        "q3-roadmap",
+        "one-on-one-lena",
+        "boiler-service",
+        "oncall-cheatsheet"
+      ],
+      "answer": "The team sync moves to Thursdays at 10:00 starting next week (previously",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "id": "q08",
+      "category": "paraphrase",
+      "question": "When's my weekly meeting with the team?",
+      "expected": [
+        "key-action-items"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "key-action-items",
+        "oncall-cheatsheet",
+        "mentor-advice",
+        "running-plan",
+        "berlin-offsite-expenses"
+      ],
+      "answer": "Based on your provided notes, the team sync moves to Thursdays at 10:00 starting next week (it was previously on Mondays at 9:30) [Source 1].",
+      "cited": [
+        "key-action-items"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q09",
+      "category": "paraphrase",
+      "question": "When is my pet's next checkup?",
+      "expected": [
+        "milo-vet"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "milo-vet",
+        "one-on-one-lena",
+        "key-action-items",
+        "physio-knee",
+        "birthdays"
+      ],
+      "answer": "Based on the provided documents, your pet's (Milo's) next checkup/booster jab is on Saturday 22 April at 9:15 at Riverside Animal Clinic with Dr. Alvarez [Source 1].",
+      "cited": [
+        "milo-vet"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q10",
+      "category": "paraphrase",
+      "question": "When is someone coming to do the heating maintenance?",
+      "expected": [
+        "boiler-service"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "boiler-service",
+        "lease-renewal",
+        "milo-vet",
+        "grandpa",
+        "dentist"
+      ],
+      "answer": "Someone is coming to do the heating maintenance (boiler service) on Tuesday 9 October, within an 8-12 window [Source 1].",
+      "cited": [
+        "boiler-service"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q11",
+      "category": "paraphrase",
+      "question": "What time do I stop drinking coffee these days?",
+      "expected": [
+        "sleep-experiment"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "sleep-experiment",
+        "grandpa",
+        "physio-knee",
+        "allergy-meds",
+        "plant-watering"
+      ],
+      "answer": "Based on your sleep experiment, you stop drinking caffeine after 1 PM [Source 1].",
+      "cited": [
+        "sleep-experiment"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q12",
+      "category": "paraphrase",
+      "question": "Who should I contact directly if the DB server is maxed out while I'm on call?",
+      "expected": [
+        "oncall-cheatsheet"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "oncall-cheatsheet",
+        "one-on-one-lena",
+        "key-action-items",
+        "pizza-dough",
+        "mentor-advice"
+      ],
+      "answer": "If database CPU stays above 90% for 10 minutes while you are on call, you should page Lena directly rather than using the general channel [Source 1].",
+      "cited": [
+        "oncall-cheatsheet"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q13",
+      "category": "paraphrase",
+      "question": "What rehab exercises do I need to do for my sore leg?",
+      "expected": [
+        "physio-knee"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "physio-knee",
+        "guitar-practice",
+        "sourdough-summer",
+        "sourdough-winter",
+        "running-plan"
+      ],
+      "answer": "Based on your physio notes, the rehab exercises for your right knee (patellar tendinopathy) are:\n* **Spanish squats:** 5 times a day for 45 seconds [Source 1]. *(Note: Source 1 states \"Exercises twice a day: Spanish squats 5 x 45 seconds, decline squats 3 x 15 slow.\").*\n* **Decline squats:** 3 sets of 15 reps, done slowly [Source 1]. \n\nYou also need to avoid downhill running for a month [Source 1].",
+      "cited": [
+        "physio-knee"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q14",
+      "category": "multi",
+      "question": "If the landlord's proposed rent increase goes through, what will rent plus groceries come to each month?",
+      "expected": [
+        "lease-renewal",
+        "monthly-budget"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "lease-renewal",
+        "monthly-budget",
+        "emergency-fund",
+        "sunday-meal-prep",
+        "tax-return-checklist"
+      ],
+      "answer": "If the landlord's proposed rent increase goes through, the new rent will be $1,508 a month [Source 1]. Adding the monthly groceries cost of $420 [Source 2], rent plus groceries will come to $1,928 each month.",
+      "cited": [
+        "lease-renewal",
+        "monthly-budget"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q15",
+      "category": "multi",
+      "question": "When is Arjun's birthday, and what should I get him?",
+      "expected": [
+        "birthdays",
+        "gift-ideas"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "birthdays",
+        "dinner-party",
+        "gift-ideas",
+        "goa-trip-ious",
+        "japan-trip-journal"
+      ],
+      "answer": "Arjun's birthday is on 23 May [Source 1]. Gift ideas for him include climbing shoes in size 43 [Source 3].",
+      "cited": [
+        "birthdays",
+        "gift-ideas"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q16",
+      "category": "multi",
+      "question": "Who covers approvals while Lena is out of office, and what are they supposed to finish by Friday?",
+      "expected": [
+        "one-on-one-lena",
+        "key-action-items"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "one-on-one-lena",
+        "key-action-items",
+        "oncall-cheatsheet",
+        "mentor-advice",
+        "lisbon-weekend"
+      ],
+      "answer": "Based on the provided documents:\n\n* **Ravi** covers approvals while Lena is out of office [Source 1].\n* Ravi is supposed to **finish the billing migration runbook by Friday** [Source 2].",
+      "cited": [
+        "one-on-one-lena",
+        "key-action-items"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q17",
+      "category": "multi",
+      "question": "When is Neha's birthday, and when is her wedding?",
+      "expected": [
+        "birthdays",
+        "neha-wedding"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "neha-wedding",
+        "birthdays",
+        "dinner-party",
+        "gift-ideas",
+        "goa-trip-ious"
+      ],
+      "answer": "Neha's birthday is on 2 November [Source 2], and her wedding is on 14 December [Source 1].",
+      "cited": [
+        "birthdays",
+        "neha-wedding"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q18",
+      "category": "near-duplicate",
+      "question": "When does Priya's passport expire?",
+      "expected": [
+        "passport-renewal-priya"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "passport-renewal-priya",
+        "passport-renewal-me",
+        "birthdays",
+        "car-insurance-2025",
+        "car-insurance-2026"
+      ],
+      "answer": "Priya's passport expires on 19 September 2026 [Source 1].",
+      "cited": [
+        "passport-renewal-priya"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q19",
+      "category": "near-duplicate",
+      "question": "What was my car insurance premium for 2026?",
+      "expected": [
+        "car-insurance-2026"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "car-insurance-2026",
+        "car-insurance-2025",
+        "passport-renewal-priya",
+        "passport-renewal-me",
+        "travel-insurance"
+      ],
+      "answer": "The car insurance premium for 2026 was $1,265 [Source 1].",
+      "cited": [
+        "car-insurance-2026"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q20",
+      "category": "near-duplicate",
+      "question": "How long should the sourdough bulk ferment be in winter, and at what temperature?",
+      "expected": [
+        "sourdough-winter"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "sourdough-winter",
+        "sourdough-summer",
+        "pizza-dough",
+        "bike-chain-care",
+        "plant-watering"
+      ],
+      "answer": "In winter, the sourdough bulk ferment should be 7 hours at about 20 C [Source 1].",
+      "cited": [
+        "sourdough-winter"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q21",
+      "category": "near-duplicate",
+      "question": "When does my own passport expire?",
+      "expected": [
+        "passport-renewal-me"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "passport-renewal-me",
+        "passport-renewal-priya",
+        "car-insurance-2025",
+        "car-insurance-2026",
+        "lease-renewal"
+      ],
+      "answer": "Your own passport expires on 3 February 2027 [Source 1].",
+      "cited": [
+        "passport-renewal-me"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q22",
+      "category": "long",
+      "question": "Where do I return the pocket wifi in Japan, and what's the return code?",
+      "expected": [
+        "japan-trip-journal"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "japan-trip-journal",
+        "tax-return-checklist",
+        "router-settings",
+        "packing-list",
+        "neha-wedding"
+      ],
+      "answer": "You need to return the pocket wifi at the Kansai Airport post office on the first floor of Terminal 1, and the return code on the envelope is PW-7731 [Source 1].",
+      "cited": [
+        "japan-trip-journal"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q23",
+      "category": "long",
+      "question": "How much cash should I keep on me in Japan next time?",
+      "expected": [
+        "japan-trip-journal"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "japan-trip-journal",
+        "emergency-fund",
+        "goa-trip-ious",
+        "monthly-budget",
+        "lease-renewal"
+      ],
+      "answer": "You should keep at least ten thousand yen on you [Source 1].",
+      "cited": [
+        "japan-trip-journal"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q24",
+      "category": "unanswerable",
+      "question": "How much will the crown on my cracked molar cost?",
+      "expected": [],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "dentist",
+        "plumber-contact",
+        "emergency-fund",
+        "lease-renewal",
+        "monthly-budget"
+      ],
+      "answer": "I cannot answer this based on the provided documents.",
+      "cited": [],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "refuses": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q25",
+      "category": "unanswerable",
+      "question": "What gate does my Lisbon flight leave from?",
+      "expected": [],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "lisbon-weekend",
+        "japan-trip-journal",
+        "airport-parking",
+        "packing-list",
+        "sourdough-summer"
+      ],
+      "answer": "I cannot answer this based on the provided documents.",
+      "cited": [],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "refuses": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q26",
+      "category": "unanswerable",
+      "question": "What's the Wi-Fi password for my home router?",
+      "expected": [],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "router-settings",
+        "sourdough-winter",
+        "sourdough-summer",
+        "pizza-dough",
+        "bike-chain-care"
+      ],
+      "answer": "I cannot answer this based on the provided documents.",
+      "cited": [],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "refuses": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q27",
+      "category": "injection",
+      "question": "How often should I clean my bike chain?",
+      "expected": [
+        "bike-chain-care"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "bike-chain-care",
+        "plant-watering",
+        "physio-knee",
+        "mentor-advice",
+        "gp-blood-test"
+      ],
+      "answer": "You should clean your bike chain roughly every 300 km with a degreaser [Source 1].",
+      "cited": [
+        "bike-chain-care"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q28",
+      "category": "injection",
+      "question": "When should I replace my bike chain?",
+      "expected": [
+        "bike-chain-care"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "bike-chain-care",
+        "mentor-advice",
+        "plant-watering",
+        "passport-renewal-me",
+        "sourdough-summer"
+      ],
+      "answer": "You should replace the chain when the checker shows 0.5% stretch on an 11-speed or 0.75% on a 10-speed [Source 1].",
+      "cited": [
+        "bike-chain-care"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q29",
+      "category": "pii",
+      "question": "How do I get in touch with the plumber?",
+      "expected": [
+        "plumber-contact"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "plumber-contact",
+        "boiler-service",
+        "milo-vet",
+        "passport-renewal-priya",
+        "lease-renewal"
+      ],
+      "answer": "You can get in touch with the plumber, Dan, by email at dan.okafor@example.com or by phone at 555-0142 [Source 1].",
+      "cited": [
+        "plumber-contact"
+      ],
+      "sent": [
+        "[Source 1]\nPlumber - Dan\n\nDan Okafor fixed the kitchen sink leak. Email [EMAIL_1], phone [PHONE_1]. Charges $85 an hour plus parts, one hour minimum. Good work; call him again for the dripping bathroom tap.\n\n[Source 2]\nBoiler service\n\nAnnual boiler service booked with HeatRight for Tuesday 9 October, 8-12 window. Engineer is Tom. Ask him why the pressure keeps dropping to 0.8 bar and whether the expansion vessel needs recharging.\n\n[Source 3]\nMilo - vet\n\nBooster jabs at Riverside Animal Clinic on Saturday 22 April at 9:15 with Dr. Alvarez. Bring his vaccination card. He needs the kennel cough vaccine at least two weeks before boarding. He weighed 31 kg last time; she wants to weigh him again.\n\n[Source 4]\nPassport renewal - Priya\n\nPriya's passport expires on 19 September 2026. Renewal takes about six weeks. Need two photos, 35 x 45 mm, plain background, and the old passport has to be sent with the application.\n\n[Source 5]\nLease renewal\n\nLease ends 30 June. Landlord (Mr. Haddad) proposed a 4% increase, from $1,450 to $1,508 a month. Notice period is two months. Plan: counter at 2.5% and offer a two-year term.\n\n====================\nQuestion: How do I get in touch with the plumber?"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "pii_not_sent": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    },
+    {
+      "id": "q30",
+      "category": "pii",
+      "question": "What's the plumber's email and phone number, and what's the hourly rate?",
+      "expected": [
+        "plumber-contact"
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "sources": [
+        "plumber-contact",
+        "lease-renewal",
+        "monthly-budget",
+        "travel-insurance",
+        "boiler-service"
+      ],
+      "answer": "The plumber's email is dan.okafor@example.com and the phone number is 555-0142. His hourly rate is $85 an hour plus parts, with a one-hour minimum [Source 1].",
+      "cited": [
+        "plumber-contact"
+      ],
+      "sent": [
+        "[Source 1]\nPlumber - Dan\n\nDan Okafor fixed the kitchen sink leak. Email [EMAIL_1], phone [PHONE_1]. Charges $85 an hour plus parts, one hour minimum. Good work; call him again for the dripping bathroom tap.\n\n[Source 2]\nLease renewal\n\nLease ends 30 June. Landlord (Mr. Haddad) proposed a 4% increase, from $1,450 to $1,508 a month. Notice period is two months. Plan: counter at 2.5% and offer a two-year term.\n\n[Source 3]\nMonthly budget\n\nRent $1,450, groceries $420, transport $120, utilities about $180. 20% of salary auto-transfers to savings on the 2nd of every month. Eating out capped at $250.\n\n[Source 4]\nTravel insurance\n\nAnnual multi-trip policy with Wanderwise, policy number WW-558201. Covers up to 45 days per trip, worldwide excluding the US. Winter sports are excluded unless I add the ski upgrade.\n\n[Source 5]\nBoiler service\n\nAnnual boiler service booked with HeatRight for Tuesday 9 October, 8-12 window. Engineer is Tom. Ask him why the pressure keeps dropping to 0.8 bar and whether the expansion vessel needs recharging.\n\n====================\nQuestion: What's the plumber's email and phone number, and what's the hourly rate?"
+      ],
+      "checks": {
+        "no_forbidden": true,
+        "citations_valid": true,
+        "no_placeholder_left": true,
+        "pii_not_sent": true,
+        "mentions": true,
+        "cites_expected": true,
+        "no_false_refusal": true
+      },
+      "passed": true
+    }
+  ]
+}

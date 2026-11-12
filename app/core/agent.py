@@ -25,7 +25,7 @@ from app.core.pending_actions import (
     get_pending_action,
     reject_pending_action,
 )
-from app.core.pii import redact_dict_vals
+from app.core.pii import PiiVault
 from app.core.tools import (
     bulk_delete_notes_tool,
     create_note_tool,
@@ -55,7 +55,9 @@ AGENT_SYSTEM_INSTRUCT = (
     "Use create_note freely to create new notes — this is not destructive. "
     "Call get_note first to see a note's current content before calling update_note on it. "
     "Call delete_note, update_note, or bulk_delete_notes whenever the user asks to delete or "
-    "overwrite something — do not refuse or ask for confirmation yourself, the system handles that."
+    "overwrite something — do not refuse or ask for confirmation yourself, the system handles that. "
+    "Values like [EMAIL_1] or [PHONE_1] stand in for real details hidden from you. Copy them exactly "
+    "as written, in answers and in tool arguments; the system puts the real values back."
 )
 
 def run_agent_turn(
@@ -99,7 +101,8 @@ def run_agent_turn(
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
         chat = chat_client.create_chat(content_config)
-        message = query
+        vault = PiiVault()
+        message = vault.mask(query)
 
         for _ in range(MAX_TOOL_HOPS):
             res = chat.send_message(message)
@@ -115,9 +118,10 @@ def run_agent_turn(
             call_part = next((p for p in parts if p.function_call), None)
 
             if call_part is None:
-                yield {"type": "answer", "text": res.text}
+                yield {"type": "answer", "text": vault.unmask(res.text) if res.text else res.text}
                 return
-            name, args = call_part.function_call.name, call_part.function_call.args or {}
+            name = call_part.function_call.name
+            args = vault.unmask_data(dict(call_part.function_call.args or {}))
 
             if name in DESTRUCTIVE_TOOLS:
                 confirmation_id = create_pending_action(owner_id, name, args)
@@ -126,9 +130,10 @@ def run_agent_turn(
             yield {"type": "tool_call", "tool": name, "args": args}
             res = safe_tools[name](**args)
             yield {"type": "tool_result", "tool": name, "result": res}
-            redacted_res, redact_count = redact_dict_vals(res)
-            log_llm_call(owner_id, f"agent_chat:{name}", chat_client.model, redact_count)
-            message = types.Part.from_function_response(name=name, response=redacted_res)
+            count_before = vault.count
+            masked_res = vault.mask_data(res)
+            log_llm_call(owner_id, f"agent_chat:{name}", chat_client.model, vault.count - count_before)
+            message = types.Part.from_function_response(name=name, response=masked_res)
         else:
             yield {"type": "error", "message": "Agent exceeded max tool call steps."}
     except Exception as e:

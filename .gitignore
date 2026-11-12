@@ -50,3 +50,7 @@ celerybeat-schedule
 
 # macOS
 .DS_Store
+# Eval seed maps (note UUIDs only mean something in the local database)
+evals/.seed/
+# Eval query-embedding cache (regenerable; keyed by model + question)
+evals/.cache/

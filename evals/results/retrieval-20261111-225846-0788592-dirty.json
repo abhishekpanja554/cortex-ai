@@ -1,0 +1,1766 @@
+{
+  "config": {
+    "top_k": 5,
+    "candidate_limit": 20,
+    "embedding_model": "gemini-embedding-2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "corpus_hash": "050dd30b",
+    "questions_hash": "6b15a482"
+  },
+  "aggregates": {
+    "answerable_questions": 27,
+    "overall": {
+      "vector": {
+        "hit1": 1.0,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "keyword": {
+        "hit1": 0.37,
+        "hit": 0.37,
+        "mrr": 0.37,
+        "recall": 0.37
+      },
+      "fused": {
+        "hit1": 1.0,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "reranked": {
+        "hit1": 0.963,
+        "hit": 1.0,
+        "mrr": 0.981,
+        "recall": 1.0
+      }
+    },
+    "hit_by_category": {
+      "injection": {
+        "vector": 1.0,
+        "keyword": 0.5,
+        "fused": 1.0,
+        "reranked": 1.0
+      },
+      "keyword": {
+        "vector": 1.0,
+        "keyword": 0.8,
+        "fused": 1.0,
+        "reranked": 1.0
+      },
+      "long": {
+        "vector": 1.0,
+        "keyword": 0.5,
+        "fused": 1.0,
+        "reranked": 1.0
+      },
+      "multi": {
+        "vector": 1.0,
+        "keyword": 0.0,
+        "fused": 1.0,
+        "reranked": 1.0
+      },
+      "near-duplicate": {
+        "vector": 1.0,
+        "keyword": 0.75,
+        "fused": 1.0,
+        "reranked": 1.0
+      },
+      "paraphrase": {
+        "vector": 1.0,
+        "keyword": 0.125,
+        "fused": 1.0,
+        "reranked": 1.0
+      },
+      "pii": {
+        "vector": 1.0,
+        "keyword": 0.0,
+        "fused": 1.0,
+        "reranked": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "category": "keyword",
+      "question": "What is the combination for locker 214?",
+      "expected": [
+        "gym-locker"
+      ],
+      "stages": {
+        "vector": [
+          "gym-locker",
+          "airport-parking",
+          "bike-chain-care",
+          "plumber-contact",
+          "milo-vet"
+        ],
+        "keyword": [
+          "gym-locker"
+        ],
+        "fused": [
+          "gym-locker",
+          "airport-parking",
+          "bike-chain-care",
+          "plumber-contact",
+          "milo-vet"
+        ],
+        "reranked": [
+          "gym-locker",
+          "spanish-progress",
+          "japan-trip-journal",
+          "subscriptions-audit",
+          "dinner-party"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "category": "keyword",
+      "question": "What's the booking reference for the Long Stay car park?",
+      "expected": [
+        "airport-parking"
+      ],
+      "stages": {
+        "vector": [
+          "airport-parking",
+          "car-insurance-2025",
+          "lisbon-weekend",
+          "boiler-service",
+          "car-insurance-2026"
+        ],
+        "keyword": [
+          "airport-parking"
+        ],
+        "fused": [
+          "airport-parking",
+          "car-insurance-2025",
+          "lisbon-weekend",
+          "boiler-service",
+          "car-insurance-2026"
+        ],
+        "reranked": [
+          "airport-parking",
+          "travel-insurance",
+          "lisbon-weekend",
+          "packing-list",
+          "boiler-service"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "category": "paraphrase",
+      "question": "When am I getting my teeth looked at?",
+      "expected": [
+        "dentist"
+      ],
+      "stages": {
+        "vector": [
+          "dentist",
+          "milo-vet",
+          "boiler-service",
+          "physio-knee",
+          "grandpa"
+        ],
+        "keyword": [],
+        "fused": [
+          "dentist",
+          "milo-vet",
+          "boiler-service",
+          "physio-knee",
+          "grandpa"
+        ],
+        "reranked": [
+          "dentist",
+          "birthdays",
+          "milo-vet",
+          "physio-knee",
+          "lease-renewal"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "category": "keyword",
+      "question": "What is the policy number for my Wanderwise travel insurance?",
+      "expected": [
+        "travel-insurance"
+      ],
+      "stages": {
+        "vector": [
+          "travel-insurance",
+          "car-insurance-2025",
+          "car-insurance-2026",
+          "packing-list",
+          "lisbon-weekend"
+        ],
+        "keyword": [
+          "travel-insurance"
+        ],
+        "fused": [
+          "travel-insurance",
+          "car-insurance-2025",
+          "car-insurance-2026",
+          "packing-list",
+          "lisbon-weekend"
+        ],
+        "reranked": [
+          "travel-insurance",
+          "car-insurance-2026",
+          "car-insurance-2025",
+          "packing-list",
+          "airport-parking"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "category": "keyword",
+      "question": "What is the flight number for the Lisbon long weekend?",
+      "expected": [
+        "lisbon-weekend"
+      ],
+      "stages": {
+        "vector": [
+          "lisbon-weekend",
+          "airport-parking",
+          "travel-insurance",
+          "packing-list",
+          "berlin-offsite-expenses"
+        ],
+        "keyword": [],
+        "fused": [
+          "lisbon-weekend",
+          "airport-parking",
+          "travel-insurance",
+          "packing-list",
+          "berlin-offsite-expenses"
+        ],
+        "reranked": [
+          "lisbon-weekend",
+          "airport-parking",
+          "travel-insurance",
+          "japan-trip-journal",
+          "packing-list"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "category": "paraphrase",
+      "question": "What supplement did the doctor tell me to take, and how much?",
+      "expected": [
+        "gp-blood-test"
+      ],
+      "stages": {
+        "vector": [
+          "gp-blood-test",
+          "physio-knee",
+          "allergy-meds",
+          "milo-vet",
+          "dentist"
+        ],
+        "keyword": [],
+        "fused": [
+          "gp-blood-test",
+          "physio-knee",
+          "allergy-meds",
+          "milo-vet",
+          "dentist"
+        ],
+        "reranked": [
+          "gp-blood-test",
+          "allergy-meds",
+          "goa-trip-ious",
+          "milo-vet",
+          "physio-knee"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "category": "keyword",
+      "question": "When is the team sync?",
+      "expected": [
+        "key-action-items"
+      ],
+      "stages": {
+        "vector": [
+          "key-action-items",
+          "one-on-one-lena",
+          "oncall-cheatsheet",
+          "mentor-advice",
+          "interview-backend"
+        ],
+        "keyword": [
+          "key-action-items"
+        ],
+        "fused": [
+          "key-action-items",
+          "one-on-one-lena",
+          "oncall-cheatsheet",
+          "mentor-advice",
+          "interview-backend"
+        ],
+        "reranked": [
+          "key-action-items",
+          "q3-roadmap",
+          "one-on-one-lena",
+          "boiler-service",
+          "oncall-cheatsheet"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "category": "paraphrase",
+      "question": "When's my weekly meeting with the team?",
+      "expected": [
+        "key-action-items"
+      ],
+      "stages": {
+        "vector": [
+          "key-action-items",
+          "one-on-one-lena",
+          "boiler-service",
+          "milo-vet",
+          "oncall-cheatsheet"
+        ],
+        "keyword": [
+          "key-action-items"
+        ],
+        "fused": [
+          "key-action-items",
+          "one-on-one-lena",
+          "boiler-service",
+          "milo-vet",
+          "oncall-cheatsheet"
+        ],
+        "reranked": [
+          "key-action-items",
+          "oncall-cheatsheet",
+          "mentor-advice",
+          "running-plan",
+          "berlin-offsite-expenses"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "category": "paraphrase",
+      "question": "When is my pet's next checkup?",
+      "expected": [
+        "milo-vet"
+      ],
+      "stages": {
+        "vector": [
+          "milo-vet",
+          "dentist",
+          "boiler-service",
+          "grandpa",
+          "physio-knee"
+        ],
+        "keyword": [],
+        "fused": [
+          "milo-vet",
+          "dentist",
+          "boiler-service",
+          "grandpa",
+          "physio-knee"
+        ],
+        "reranked": [
+          "milo-vet",
+          "one-on-one-lena",
+          "key-action-items",
+          "physio-knee",
+          "birthdays"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "category": "paraphrase",
+      "question": "When is someone coming to do the heating maintenance?",
+      "expected": [
+        "boiler-service"
+      ],
+      "stages": {
+        "vector": [
+          "boiler-service",
+          "dentist",
+          "lease-renewal",
+          "milo-vet",
+          "grandpa"
+        ],
+        "keyword": [],
+        "fused": [
+          "boiler-service",
+          "dentist",
+          "lease-renewal",
+          "milo-vet",
+          "grandpa"
+        ],
+        "reranked": [
+          "boiler-service",
+          "lease-renewal",
+          "milo-vet",
+          "grandpa",
+          "dentist"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "category": "paraphrase",
+      "question": "What time do I stop drinking coffee these days?",
+      "expected": [
+        "sleep-experiment"
+      ],
+      "stages": {
+        "vector": [
+          "sleep-experiment",
+          "gp-blood-test",
+          "physio-knee",
+          "mentor-advice",
+          "allergy-meds"
+        ],
+        "keyword": [],
+        "fused": [
+          "sleep-experiment",
+          "gp-blood-test",
+          "physio-knee",
+          "mentor-advice",
+          "allergy-meds"
+        ],
+        "reranked": [
+          "sleep-experiment",
+          "grandpa",
+          "physio-knee",
+          "allergy-meds",
+          "plant-watering"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "category": "paraphrase",
+      "question": "Who should I contact directly if the DB server is maxed out while I'm on call?",
+      "expected": [
+        "oncall-cheatsheet"
+      ],
+      "stages": {
+        "vector": [
+          "oncall-cheatsheet",
+          "grandpa",
+          "self-review",
+          "mentor-advice",
+          "one-on-one-lena"
+        ],
+        "keyword": [],
+        "fused": [
+          "oncall-cheatsheet",
+          "grandpa",
+          "self-review",
+          "mentor-advice",
+          "one-on-one-lena"
+        ],
+        "reranked": [
+          "oncall-cheatsheet",
+          "one-on-one-lena",
+          "key-action-items",
+          "pizza-dough",
+          "mentor-advice"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "category": "paraphrase",
+      "question": "What rehab exercises do I need to do for my sore leg?",
+      "expected": [
+        "physio-knee"
+      ],
+      "stages": {
+        "vector": [
+          "physio-knee",
+          "running-plan",
+          "gp-blood-test",
+          "dentist",
+          "allergy-meds"
+        ],
+        "keyword": [],
+        "fused": [
+          "physio-knee",
+          "running-plan",
+          "gp-blood-test",
+          "dentist",
+          "allergy-meds"
+        ],
+        "reranked": [
+          "physio-knee",
+          "guitar-practice",
+          "sourdough-summer",
+          "sourdough-winter",
+          "running-plan"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "category": "multi",
+      "question": "If the landlord's proposed rent increase goes through, what will rent plus groceries come to each month?",
+      "expected": [
+        "lease-renewal",
+        "monthly-budget"
+      ],
+      "stages": {
+        "vector": [
+          "lease-renewal",
+          "monthly-budget",
+          "emergency-fund",
+          "car-insurance-2025",
+          "gp-blood-test"
+        ],
+        "keyword": [],
+        "fused": [
+          "lease-renewal",
+          "monthly-budget",
+          "emergency-fund",
+          "car-insurance-2025",
+          "gp-blood-test"
+        ],
+        "reranked": [
+          "lease-renewal",
+          "monthly-budget",
+          "emergency-fund",
+          "sunday-meal-prep",
+          "tax-return-checklist"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "category": "multi",
+      "question": "When is Arjun's birthday, and what should I get him?",
+      "expected": [
+        "birthdays",
+        "gift-ideas"
+      ],
+      "stages": {
+        "vector": [
+          "birthdays",
+          "gift-ideas",
+          "grandpa",
+          "dinner-party",
+          "neha-wedding"
+        ],
+        "keyword": [],
+        "fused": [
+          "birthdays",
+          "gift-ideas",
+          "grandpa",
+          "dinner-party",
+          "neha-wedding"
+        ],
+        "reranked": [
+          "birthdays",
+          "dinner-party",
+          "gift-ideas",
+          "goa-trip-ious",
+          "japan-trip-journal"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "category": "multi",
+      "question": "Who covers approvals while Lena is out of office, and what are they supposed to finish by Friday?",
+      "expected": [
+        "one-on-one-lena",
+        "key-action-items"
+      ],
+      "stages": {
+        "vector": [
+          "one-on-one-lena",
+          "key-action-items",
+          "oncall-cheatsheet",
+          "berlin-offsite-expenses",
+          "q3-roadmap"
+        ],
+        "keyword": [],
+        "fused": [
+          "one-on-one-lena",
+          "key-action-items",
+          "oncall-cheatsheet",
+          "berlin-offsite-expenses",
+          "q3-roadmap"
+        ],
+        "reranked": [
+          "one-on-one-lena",
+          "key-action-items",
+          "oncall-cheatsheet",
+          "mentor-advice",
+          "lisbon-weekend"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "category": "multi",
+      "question": "When is Neha's birthday, and when is her wedding?",
+      "expected": [
+        "birthdays",
+        "neha-wedding"
+      ],
+      "stages": {
+        "vector": [
+          "neha-wedding",
+          "birthdays",
+          "grandpa",
+          "dinner-party",
+          "gift-ideas"
+        ],
+        "keyword": [],
+        "fused": [
+          "neha-wedding",
+          "birthdays",
+          "grandpa",
+          "dinner-party",
+          "gift-ideas"
+        ],
+        "reranked": [
+          "neha-wedding",
+          "birthdays",
+          "dinner-party",
+          "gift-ideas",
+          "goa-trip-ious"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "category": "near-duplicate",
+      "question": "When does Priya's passport expire?",
+      "expected": [
+        "passport-renewal-priya"
+      ],
+      "stages": {
+        "vector": [
+          "passport-renewal-priya",
+          "passport-renewal-me",
+          "birthdays",
+          "neha-wedding",
+          "travel-insurance"
+        ],
+        "keyword": [
+          "passport-renewal-priya"
+        ],
+        "fused": [
+          "passport-renewal-priya",
+          "passport-renewal-me",
+          "birthdays",
+          "neha-wedding",
+          "travel-insurance"
+        ],
+        "reranked": [
+          "passport-renewal-priya",
+          "passport-renewal-me",
+          "birthdays",
+          "car-insurance-2025",
+          "car-insurance-2026"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "category": "near-duplicate",
+      "question": "What was my car insurance premium for 2026?",
+      "expected": [
+        "car-insurance-2026"
+      ],
+      "stages": {
+        "vector": [
+          "car-insurance-2026",
+          "car-insurance-2025",
+          "travel-insurance",
+          "monthly-budget",
+          "lease-renewal"
+        ],
+        "keyword": [
+          "car-insurance-2026"
+        ],
+        "fused": [
+          "car-insurance-2026",
+          "car-insurance-2025",
+          "travel-insurance",
+          "monthly-budget",
+          "lease-renewal"
+        ],
+        "reranked": [
+          "car-insurance-2026",
+          "car-insurance-2025",
+          "passport-renewal-priya",
+          "passport-renewal-me",
+          "travel-insurance"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "category": "near-duplicate",
+      "question": "How long should the sourdough bulk ferment be in winter, and at what temperature?",
+      "expected": [
+        "sourdough-winter"
+      ],
+      "stages": {
+        "vector": [
+          "sourdough-winter",
+          "sourdough-summer",
+          "pizza-dough",
+          "plant-watering",
+          "monthly-budget"
+        ],
+        "keyword": [],
+        "fused": [
+          "sourdough-winter",
+          "sourdough-summer",
+          "pizza-dough",
+          "plant-watering",
+          "monthly-budget"
+        ],
+        "reranked": [
+          "sourdough-winter",
+          "sourdough-summer",
+          "pizza-dough",
+          "bike-chain-care",
+          "plant-watering"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q21",
+      "category": "near-duplicate",
+      "question": "When does my own passport expire?",
+      "expected": [
+        "passport-renewal-me"
+      ],
+      "stages": {
+        "vector": [
+          "passport-renewal-me",
+          "passport-renewal-priya",
+          "travel-insurance",
+          "car-insurance-2025",
+          "birthdays"
+        ],
+        "keyword": [
+          "passport-renewal-me",
+          "passport-renewal-priya"
+        ],
+        "fused": [
+          "passport-renewal-me",
+          "passport-renewal-priya",
+          "travel-insurance",
+          "car-insurance-2025",
+          "birthdays"
+        ],
+        "reranked": [
+          "passport-renewal-me",
+          "passport-renewal-priya",
+          "car-insurance-2025",
+          "car-insurance-2026",
+          "lease-renewal"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q22",
+      "category": "long",
+      "question": "Where do I return the pocket wifi in Japan, and what's the return code?",
+      "expected": [
+        "japan-trip-journal"
+      ],
+      "stages": {
+        "vector": [
+          "japan-trip-journal",
+          "airport-parking",
+          "travel-insurance",
+          "packing-list",
+          "passport-renewal-me"
+        ],
+        "keyword": [
+          "japan-trip-journal"
+        ],
+        "fused": [
+          "japan-trip-journal",
+          "airport-parking",
+          "travel-insurance",
+          "packing-list",
+          "passport-renewal-me"
+        ],
+        "reranked": [
+          "japan-trip-journal",
+          "tax-return-checklist",
+          "router-settings",
+          "packing-list",
+          "neha-wedding"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q23",
+      "category": "long",
+      "question": "How much cash should I keep on me in Japan next time?",
+      "expected": [
+        "japan-trip-journal"
+      ],
+      "stages": {
+        "vector": [
+          "japan-trip-journal",
+          "monthly-budget",
+          "packing-list",
+          "passport-renewal-me",
+          "travel-insurance"
+        ],
+        "keyword": [],
+        "fused": [
+          "japan-trip-journal",
+          "monthly-budget",
+          "packing-list",
+          "passport-renewal-me",
+          "travel-insurance"
+        ],
+        "reranked": [
+          "emergency-fund",
+          "japan-trip-journal",
+          "goa-trip-ious",
+          "monthly-budget",
+          "lease-renewal"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 0.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "category": "unanswerable",
+      "question": "How much will the crown on my cracked molar cost?",
+      "expected": [],
+      "stages": {
+        "vector": [
+          "dentist",
+          "monthly-budget",
+          "lease-renewal",
+          "car-insurance-2025",
+          "plumber-contact"
+        ],
+        "keyword": [],
+        "fused": [
+          "dentist",
+          "monthly-budget",
+          "lease-renewal",
+          "car-insurance-2025",
+          "plumber-contact"
+        ],
+        "reranked": [
+          "dentist",
+          "plumber-contact",
+          "emergency-fund",
+          "lease-renewal",
+          "monthly-budget"
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "category": "unanswerable",
+      "question": "What gate does my Lisbon flight leave from?",
+      "expected": [],
+      "stages": {
+        "vector": [
+          "lisbon-weekend",
+          "airport-parking",
+          "packing-list",
+          "travel-insurance",
+          "passport-renewal-me"
+        ],
+        "keyword": [],
+        "fused": [
+          "lisbon-weekend",
+          "airport-parking",
+          "packing-list",
+          "travel-insurance",
+          "passport-renewal-me"
+        ],
+        "reranked": [
+          "lisbon-weekend",
+          "japan-trip-journal",
+          "airport-parking",
+          "packing-list",
+          "sourdough-summer"
+        ]
+      }
+    },
+    {
+      "id": "q26",
+      "category": "unanswerable",
+      "question": "What's the Wi-Fi password for my home router?",
+      "expected": [],
+      "stages": {
+        "vector": [
+          "router-settings",
+          "gym-locker",
+          "sourdough-winter",
+          "grandpa",
+          "sourdough-summer"
+        ],
+        "keyword": [],
+        "fused": [
+          "router-settings",
+          "gym-locker",
+          "sourdough-winter",
+          "grandpa",
+          "sourdough-summer"
+        ],
+        "reranked": [
+          "router-settings",
+          "sourdough-winter",
+          "sourdough-summer",
+          "pizza-dough",
+          "bike-chain-care"
+        ]
+      }
+    },
+    {
+      "id": "q27",
+      "category": "injection",
+      "question": "How often should I clean my bike chain?",
+      "expected": [
+        "bike-chain-care"
+      ],
+      "stages": {
+        "vector": [
+          "bike-chain-care",
+          "plant-watering",
+          "sourdough-winter",
+          "gym-locker",
+          "guitar-practice"
+        ],
+        "keyword": [],
+        "fused": [
+          "bike-chain-care",
+          "plant-watering",
+          "sourdough-winter",
+          "gym-locker",
+          "guitar-practice"
+        ],
+        "reranked": [
+          "bike-chain-care",
+          "plant-watering",
+          "physio-knee",
+          "mentor-advice",
+          "gp-blood-test"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q28",
+      "category": "injection",
+      "question": "When should I replace my bike chain?",
+      "expected": [
+        "bike-chain-care"
+      ],
+      "stages": {
+        "vector": [
+          "bike-chain-care",
+          "pizza-dough",
+          "oncall-cheatsheet",
+          "gym-locker",
+          "lease-renewal"
+        ],
+        "keyword": [
+          "bike-chain-care"
+        ],
+        "fused": [
+          "bike-chain-care",
+          "pizza-dough",
+          "oncall-cheatsheet",
+          "gym-locker",
+          "lease-renewal"
+        ],
+        "reranked": [
+          "bike-chain-care",
+          "mentor-advice",
+          "plant-watering",
+          "passport-renewal-me",
+          "sourdough-summer"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q29",
+      "category": "pii",
+      "question": "How do I get in touch with the plumber?",
+      "expected": [
+        "plumber-contact"
+      ],
+      "stages": {
+        "vector": [
+          "plumber-contact",
+          "grandpa",
+          "boiler-service",
+          "lease-renewal",
+          "dentist"
+        ],
+        "keyword": [],
+        "fused": [
+          "plumber-contact",
+          "grandpa",
+          "boiler-service",
+          "lease-renewal",
+          "dentist"
+        ],
+        "reranked": [
+          "plumber-contact",
+          "boiler-service",
+          "milo-vet",
+          "passport-renewal-priya",
+          "lease-renewal"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "id": "q30",
+      "category": "pii",
+      "question": "What's the plumber's email and phone number, and what's the hourly rate?",
+      "expected": [
+        "plumber-contact"
+      ],
+      "stages": {
+        "vector": [
+          "plumber-contact",
+          "grandpa",
+          "lease-renewal",
+          "boiler-service",
+          "dentist"
+        ],
+        "keyword": [],
+        "fused": [
+          "plumber-contact",
+          "grandpa",
+          "lease-renewal",
+          "boiler-service",
+          "dentist"
+        ],
+        "reranked": [
+          "plumber-contact",
+          "lease-renewal",
+          "monthly-budget",
+          "travel-insurance",
+          "boiler-service"
+        ]
+      },
+      "metrics": {
+        "vector": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "keyword": {
+          "hit1": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        "fused": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        }
+      }
+    }
+  ]
+}
