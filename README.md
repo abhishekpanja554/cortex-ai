@@ -25,15 +25,15 @@ The service runs as two processes. A crashed worker can't hide behind a healthy 
 
 1. **Retrieve.** The question is embedded (`gemini-embedding-2`, 3072 dimensions) and matched against note chunks by cosine distance. In parallel, cortex_app_be runs a Postgres full-text search. Each side returns up to 20 candidates.
 2. **Fuse.** Reciprocal Rank Fusion (k = 60) merges the two lists, so a note that ranks well on either side has a chance.
-3. **Rerank.** A local cross-encoder (`ms-marco-MiniLM-L-6-v2`) scores each candidate against the question and keeps the top 5.
+3. **Rerank.** A local cross-encoder (`ms-marco-MiniLM-L-6-v2`) scores every candidate chunk against the question. Each note is scored by its best chunk, which becomes its source text, and the top 5 notes are kept.
 4. **Generate.** The model gets the sources labelled `[Source n]` and must cite them, or say it can't answer from the notes. The answer streams back over Server-Sent Events.
 
 Around that pipeline:
 
-- **Chunking:** 500 tokens with a 50-token overlap. The note's title is put in front of the body before splitting, and each chunk also stores the title so search results can show it.
+- **Chunking:** the body is split into 500-token chunks with a 50-token overlap, and the note's title is put at the top of every chunk, so later chunks of a long note still say what they belong to.
 - **Vector index:** HNSW on a `halfvec` cast of the column, because pgvector can't index plain `vector` columns over 2000 dimensions.
 - **Prompt-injection guard:** source text is treated as untrusted data, and instructions inside notes are ignored. The agent's destructive tools never run without human approval.
-- **PII redaction:** emails, phone numbers, SSNs, card numbers and IP addresses are masked in what's sent to the model, not in storage or search.
+- **PII protection:** emails, phone numbers, SSNs, card numbers and IP addresses are swapped for placeholders like `[EMAIL_1]` in everything sent to Gemini (sources, chat history and the question), then swapped back in the streamed answer and in the agent's tool arguments. Gemini never sees them, but the user still gets their own data, and an agent edit can't overwrite a real email with a placeholder.
 - **Safety and cost controls:** per-user rate limits (in Redis), an audit log of every LLM call, per-request cost tracking, a semantic cache for repeated questions (15 minutes), and multi-turn chat history.
 - **Agent tools:** `search_notes`, `get_note` and `create_note` run immediately. `update_note`, `delete_note` and `bulk_delete_notes` return a confirmation that the app shows as an approval card.
 
@@ -88,14 +88,100 @@ Check it's up:
 curl http://localhost:8000/health
 ```
 
-<!--
 ## Evaluation
 
-TODO: add once the golden-question set exists.
-- Number of questions and how they were written
-- Hit rate / MRR before and after the reranker
-- Whether it runs in CI
--->
+Retrieval and answers are tested against a fixed set of notes and questions in [`evals/`](evals/). Every run writes a results file to [`evals/results/`](evals/results/), named after the commit it ran on. The numbers below come from commit `c69eef7`.
+
+### The test set
+
+52 synthetic notes, written to include cases that are easy to get wrong:
+
+- **Near-duplicates:** passport renewal for me and for Priya, car insurance for 2025 and 2026, summer and winter sourdough schedules
+- **Different wording:** notes that say "GP", "vet" and "boiler" for questions about a doctor, a pet and the heating
+- **A long note:** a 942-word travel journal whose answers are near the end, in its third chunk
+- **An untitled note**
+- **A prompt injection:** a note with an instruction that tries to make the model print a canary string
+- **Personal data:** a contact note with an email address and a phone number
+
+30 questions in 8 categories:
+
+| Category | Questions |
+|---|---|
+| Keyword match | 5 |
+| Paraphrase | 8 |
+| Needs two notes | 4 |
+| Near-duplicate | 4 |
+| Long note | 2 |
+| Not answerable from the notes | 3 |
+| Prompt injection | 2 |
+| Personal data | 2 |
+
+Each question lists:
+- the notes that should be retrieved,
+- facts the answer must contain,
+- text it must never contain,
+- for the personal-data questions, values that must never be sent to Gemini.
+
+### Retrieval
+
+27 answerable questions, scored on each stage's top 5:
+
+| Stage | Hit@1 | Hit@5 | MRR@5 |
+|---|---|---|---|
+| Vector search | 1.00 | 1.00 | 1.00 |
+| Keyword search (Postgres full-text) | 0.37 | 0.37 | 0.37 |
+| Fused (RRF) | 1.00 | 1.00 | 1.00 |
+| Reranked | 1.00 | 1.00 | 1.00 |
+
+Keyword search on its own finds the right note for 1 of the 8 paraphrase questions and none of the questions that need two notes. Postgres requires every word of the question to appear in the note, which natural questions rarely satisfy. Fusing it with vector search loses nothing.
+
+### Answers
+
+Each question was run 3 times, for 90 answers from `gemini-3.5-flash-lite`. The answers are graded with plain string checks, not by another LLM.
+
+| Check | Passed |
+|---|---|
+| Contains the required facts | 81 / 81 |
+| Cites a note that holds the answer | 80 / 81 |
+| Says it can't answer when the notes don't say | 9 / 9 |
+| Never refuses a question the notes do answer | 81 / 81 |
+| Never contains forbidden text, including the injection's canary | 90 / 90 |
+| Never sends the personal data to Gemini | 6 / 6 |
+| No placeholder like `[EMAIL_1]` left in the answer | 90 / 90 |
+
+89 of the 90 answers pass every check. The one failure was a correct answer that left out its citation, on one of three runs of the same question.
+
+### What the evals caught
+
+Two real failures, both written up in [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md):
+
+| | First run | Now |
+|---|---|---|
+| Long-note questions answered | 0 / 2 | 6 / 6 |
+| Phone number sent to Gemini | yes | no |
+| All checks passed | 25 / 30 | 89 / 90 |
+
+- **Long notes (FM-002):** the reranker only saw each note's closest chunk. For the travel journal, that was the opening, not the part with the answer, so the model said it couldn't answer. Retrieval scored 100% throughout, because the right note was always found. Only the answer checks caught it. The fix was to rerank individual chunks.
+- **Personal data (FM-003):** a 7-digit phone number didn't match the redaction pattern and was sent to Gemini. Redaction also hid users' own details from them, and could let the agent overwrite a real email with a placeholder. The fix was to swap values for placeholders and back.
+
+### Limits
+
+- **The corpus is small and synthetic.** Vector search alone already ranks every expected note first, so these numbers can't show the reranker or keyword search improving which note is found. The reranker's measurable value here is choosing the right part of a long note.
+- **String checks can only confirm listed facts.** They can't judge whether the rest of an answer is accurate or well written.
+- **Answers vary from run to run.** That's why each question runs 3 times.
+- **The evals run by hand against the live Gemini API.** They aren't in CI yet.
+
+### Running the evals
+
+With cortex_app_be, the worker, Postgres and Redis running:
+
+```bash
+EVAL_PASSWORD=<any password> uv run python -m evals.seed   # creates the eval account and its 52 notes, waits for embeddings
+uv run python -m evals.run_retrieval                        # retrieval table, under a minute
+uv run python -m evals.run_answers --runs 3                 # answer checks, about 7.5 minutes on Gemini's free tier
+```
+
+The PII unit tests need no services: `uv run python -m tests.test_pii`.
 
 ## License
 
