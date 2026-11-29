@@ -19,6 +19,8 @@ _PATTERNS = {
 
 PII_LABELS = tuple(_PATTERNS)
 PLACEHOLDER = re.compile(r"\[[A-Z_]+_\d+\]")
+# Text that already reads like a placeholder the vault could issue ("[PHONE_1]" in a template note).
+_PLACEHOLDER_LOOKALIKE = re.compile(r"\[(" + "|".join(PII_LABELS) + r")_\d+\]")
 MAX_PLACEHOLDER_CHARS = 20
 
 
@@ -36,6 +38,10 @@ class PiiVault:
         self.count = 0
 
     def mask(self, text: str) -> str:
+        """Expects raw text: masking already-masked text would hide the placeholders themselves."""
+        # A literal "[PHONE_1]" is hidden like a value, so unmask() gives back the literal text and
+        # never the real phone the vault may also have numbered [PHONE_1]. Not counted as PII.
+        text = _PLACEHOLDER_LOOKALIKE.sub(lambda m: self._placeholder_for(m.group(1), m.group(0)), text)
         for label, pattern in _PATTERNS.items():
             text, n = pattern.subn(lambda m, label=label: self._placeholder_for(label, m.group(0)), text)
             self.count += n

@@ -133,11 +133,15 @@ def main() -> int:
             "reranked": to_keys(item["note_id"] for item in r.sources),
         }
         entry = {"id": q["id"], "category": q["category"], "question": q["question"],
-                 "expected": q["expected"], "stages": stages}
+                 "expected": q["expected"], "stages": stages, "scored_chunks": r.scored_chunks}
         if q["expected"]:
             entry["metrics"] = {stage: score(q["expected"], stages[stage]) for stage in STAGES}
         per_question.append(entry)
     print(f"gemini embedding calls: {cache.calls}")
+    chunk_counts = [e["scored_chunks"] for e in per_question]
+    scored_chunks = {"mean": mean(chunk_counts), "max": max(chunk_counts, default=0), "total": sum(chunk_counts)}
+    print(f"cross-encoder chunks scored per question: mean {scored_chunks['mean']}, "
+          f"max {scored_chunks['max']}, total {scored_chunks['total']}")
 
     scored = [e for e in per_question if "metrics" in e]
     overall = {
@@ -184,6 +188,7 @@ def main() -> int:
             "answerable_questions": len(scored),
             "overall": overall,
             "hit_by_category": hit_by_category,
+            "scored_chunks": scored_chunks,
         },
         "questions": per_question,
     }, indent=2) + "\n")

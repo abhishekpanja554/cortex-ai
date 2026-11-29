@@ -1,8 +1,8 @@
-from sqlalchemy import select
 from uuid import UUID
+
 import sqlalchemy as sa
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import delete
+from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert
 
 from app.core.db import get_session
@@ -68,14 +68,20 @@ def search_chunks(owner_id: UUID, query_embedding: list[float], top_k: int) -> l
         result = session.execute(stmt)
         return [dict(row._mapping) for row in result]
 
-def get_chunk_texts_for_note(owner_id: UUID, note_id: UUID) -> list[str]:
+def get_chunk_texts_for_notes(owner_id: UUID, note_ids: list[UUID]) -> dict[UUID, list[str]]:
+    #Every chunk of each note, in chunk order. A note with no chunks (not embedded yet) is absent
+    if not note_ids:
+        return {}
     stmt = (
-        select(note_chunks_table.c.chunk_text)
-        .where(note_chunks_table.c.owner_id == owner_id, note_chunks_table.c.note_id == note_id)
-        .order_by(note_chunks_table.c.chunk_index)
+        select(note_chunks_table.c.note_id, note_chunks_table.c.chunk_text)
+        .where(note_chunks_table.c.owner_id == owner_id, note_chunks_table.c.note_id.in_(note_ids))
+        .order_by(note_chunks_table.c.note_id, note_chunks_table.c.chunk_index)
     )
+    chunks_by_note: dict[UUID, list[str]] = {}
     with get_session() as session:
-        return list(session.execute(stmt).scalars())
+        for note_id, chunk_text in session.execute(stmt):
+            chunks_by_note.setdefault(note_id, []).append(chunk_text)
+    return chunks_by_note
 
 def get_chunk_text_for_note(owner_id: UUID, note_id: UUID) -> str|None:
     stmt = (

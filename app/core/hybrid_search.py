@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from app.core.chunk_repository import get_chunk_texts_for_note, search_chunks
+from app.core.chunk_repository import get_chunk_texts_for_notes, search_chunks
 from app.core.cortex_api_client import CortexApiClient
 from app.core.embeddings import GeminiEmbeddingClient
 
@@ -35,14 +35,22 @@ def rank_candidates(
     keyword_ranks = _rank_keyword_results(cortex_api_search_res)
     return vector_ranks, keyword_ranks
 
-def hydrate_missing_context(owner_id: UUID, fused_results: list[dict]) -> list[dict]:
+def hydrate_all_chunks(owner_id: UUID, fused_results: list[dict]) -> list[dict]:
+    """Give every candidate all of its note's chunks, so the reranker can find the answer chunk.
+
+    Vector hits only carry the chunks that made the vector top-N. A note that keyword search found
+    through a chunk the vector search missed would otherwise be judged on its other chunks.
+    Keyword-only notes with no chunks yet (not embedded) are dropped.
+    """
+    chunks_by_note = get_chunk_texts_for_notes(owner_id, [res["note_id"] for res in fused_results])
     final_res = []
     for res in fused_results:
-        if not res.get("chunks"):
-            chunks = get_chunk_texts_for_note(owner_id, res["note_id"])
-            if not chunks:
-                continue
-            res["chunks"] = chunks
+        # Fall back to the vector chunks if the note's rows vanished between the two queries.
+        chunks = chunks_by_note.get(res["note_id"]) or res.get("chunks")
+        if not chunks:
+            continue
+        res["chunks"] = chunks
+        if res.get("chunk_text") is None:
             res["chunk_text"] = chunks[0]
         final_res.append(res)
     return final_res

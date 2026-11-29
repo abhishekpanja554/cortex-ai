@@ -181,7 +181,12 @@ uv run python -m evals.run_retrieval                        # retrieval table, u
 uv run python -m evals.run_answers --runs 3                 # answer checks, about 7.5 minutes on Gemini's free tier
 ```
 
-The PII unit tests need no services: `uv run python -m tests.test_pii`.
+The unit tests need no running services (`test_retrieval` stubs the database and cortex-api, but still loads settings from `.env`):
+
+```bash
+uv run python -m tests.test_pii
+uv run python -m tests.test_retrieval
+```
 
 ## License
 

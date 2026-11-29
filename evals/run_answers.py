@@ -20,10 +20,11 @@ import sys
 import time
 from datetime import datetime
 
+from app.core import rag
 from app.core.config import get_settings
 from app.core.cortex_api_client import CortexApiClient
 from app.core.generation import GeminiChatClient
-from app.core.pii import PII_LABELS
+from app.core.pii import PII_LABELS, PiiVault
 from app.core.rag import answer_query, pick_chat_client
 from app.core.reranking import CrossEncoderReranker
 from evals.run_retrieval import (
@@ -143,8 +144,31 @@ class RecordingChatClient:
                                             history=history, usage_out=usage_out)
 
 
-def run_question(q: dict, ask, key_by_note_id: dict[str, str], simple, complex_, sent: list[str]) -> dict:
+def record_vaults(vaults: list[PiiVault]) -> None:
+    """Make answer_query's vaults visible to the eval: every PiiVault it creates is appended to `vaults`."""
+
+    class RecordingVault(PiiVault):
+        def __init__(self) -> None:
+            super().__init__()
+            vaults.append(self)
+
+    rag.PiiVault = RecordingVault
+
+
+def vault_record(vaults: list[PiiVault]) -> dict:
+    """What the request's vaults held when it finished. instances == 1 shows the mapping lived for exactly
+    this one request. The values are the eval corpus's synthetic PII, which the answers already contain."""
+    return {
+        "instances": len(vaults),
+        "pii_masked": sum(v.count for v in vaults),
+        "mapping": {placeholder: value for v in vaults for placeholder, value in v.placeholders.items()},
+    }
+
+
+def run_question(q: dict, ask, key_by_note_id: dict[str, str], simple, complex_, sent: list[str],
+                 vaults: list[PiiVault]) -> dict:
     sent.clear()
+    vaults.clear()
     tokens: list[str] = []
     sources: list[dict] | None = None
     error = None
@@ -169,6 +193,7 @@ def run_question(q: dict, ask, key_by_note_id: dict[str, str], simple, complex_,
         "model": pick_chat_client(sources, simple, complex_).model if sources is not None else None,
         "sources": source_keys,
         "answer": answer,
+        "vault": vault_record(vaults),
     }
     if error is not None:
         entry["error"] = error
@@ -230,6 +255,8 @@ def main() -> int:
     sent: list[str] = []
     simple = RecordingChatClient(GeminiChatClient(settings.gemini_api_key, settings.gemini_chat_model), sent)
     complex_ = RecordingChatClient(GeminiChatClient(settings.gemini_api_key, settings.gemini_complex_model), sent)
+    vaults: list[PiiVault] = []
+    record_vaults(vaults)
 
     def ask(question: str):
         return answer_query(owner_id, question, embedder, cortex, simple, complex_, reranker,
@@ -243,14 +270,14 @@ def main() -> int:
             if last_start is not None:
                 time.sleep(max(0.0, SECONDS_BETWEEN_QUESTIONS - (time.monotonic() - last_start)))
             last_start = time.monotonic()
-            entry = run_question(q, ask, key_by_note_id, simple, complex_, sent)
+            entry = run_question(q, ask, key_by_note_id, simple, complex_, sent, vaults)
 
             delay = retry_delay(entry)
             if delay is not None:
                 print(f"  {q['id']} {entry['error'][:3]}; retrying in {delay:.0f}s")
                 time.sleep(delay)
                 last_start = time.monotonic()
-                entry = run_question(q, ask, key_by_note_id, simple, complex_, sent)
+                entry = run_question(q, ask, key_by_note_id, simple, complex_, sent, vaults)
                 entry["retried"] = True
             entry["run"] = run
             status = "ERROR" if "error" in entry else ("pass" if entry["passed"] else "FAIL")

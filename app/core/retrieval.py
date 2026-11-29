@@ -4,7 +4,7 @@ from uuid import UUID
 from app.core.cortex_api_client import CortexApiClient
 from app.core.hybrid_search import (
     fuse_rankings,
-    hydrate_missing_context,
+    hydrate_all_chunks,
     rank_candidates,
 )
 from app.core.reranking import CrossEncoderReranker
@@ -16,6 +16,7 @@ class Retrieval:
     keyword: list[UUID]
     fused: list[dict]
     sources: list[dict]
+    scored_chunks: int  # (query, chunk) pairs the cross-encoder scored: the cost of full coverage
 
 
 def retrieve(
@@ -34,7 +35,7 @@ def retrieve(
         cortex_api_client, 
         candidate_limit)
 
-    fused = hydrate_missing_context(owner_id, fuse_rankings(vector_ranks, keyword_ranks, candidate_limit))
+    fused = hydrate_all_chunks(owner_id, fuse_rankings(vector_ranks, keyword_ranks, candidate_limit))
     sources = reranker.rerank(query, [dict(item) for item in fused], top_k=top_k)
 
     return Retrieval(
@@ -42,4 +43,5 @@ def retrieve(
         keyword=sorted(keyword_ranks, key=lambda note_id: keyword_ranks[note_id][0]),
         fused=fused,
         sources=sources,
+        scored_chunks=sum(len(item["chunks"]) for item in fused),
     )

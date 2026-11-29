@@ -6,6 +6,7 @@ Plain asserts, so pytest will also collect these if it's added later.
 """
 import json
 import sys
+import threading
 from pathlib import Path
 
 from app.core.pii import PiiVault, StreamUnmasker
@@ -35,6 +36,86 @@ def test_unmask_restores_only_placeholders_it_issued():
     vault.mask("dan.okafor@example.com")
     restored = vault.unmask("[EMAIL_1], [EMAIL_9], [Source 1]")
     assert restored == "dan.okafor@example.com, [EMAIL_9], [Source 1]", restored
+
+
+# ---------- text that already looks like a placeholder ----------
+
+def test_literal_placeholder_never_becomes_a_real_value():
+    vault = PiiVault()
+    template = vault.mask("Template: call [PHONE_1]")  # the literal takes [PHONE_1] for itself
+    contact = vault.mask("Dan: 555-0142")
+    assert (template, contact) == ("Template: call [PHONE_1]", "Dan: [PHONE_2]"), (template, contact)
+    # The model copies both lines back.
+    restored = vault.unmask(f"{template}\n{contact}")
+    assert restored == "Template: call [PHONE_1]\nDan: 555-0142", restored
+
+
+def test_literal_placeholder_arriving_after_the_real_value():
+    vault = PiiVault()
+    contact = vault.mask("Dan: 555-0142")      # the real phone gets [PHONE_1] first
+    template = vault.mask("Template: call [PHONE_1]")
+    restored = vault.unmask(f"{contact}\n{template}")
+    assert restored == "Dan: 555-0142\nTemplate: call [PHONE_1]", restored
+
+
+def test_literal_placeholders_are_not_counted_as_pii():
+    vault = PiiVault()
+    vault.mask("[EMAIL_1] and [CREDIT_CARD_3] and [Source 1]")
+    assert vault.count == 0, vault.count
+
+
+ROUND_TRIP = [
+    "Template: call [PHONE_1], email [EMAIL_1]",
+    "Dan: 555-0142, dan.okafor@example.com, template [PHONE_1] [EMAIL_2]",
+    "[PHONE_1][PHONE_1] 555-0142 [PHONE_2]",
+    "[IP_ADDRESS_1] vs 192.168.1.1 and [SSN_1] vs 123-45-6789",
+    "not ours: [Source 1] [EMAIL] [EMAIL_x] [email_1] [FOO_1]",
+]
+
+
+def test_unmask_of_mask_returns_the_original():
+    texts = ROUND_TRIP + [
+        f"{note['title']}\n\n{note['body']}"
+        for note in map(json.loads, filter(str.strip, CORPUS.read_text(encoding="utf-8").splitlines()))
+    ]
+    vault = PiiVault()  # one vault across all of them, like one request across many sources
+    for text in texts:
+        restored = vault.unmask(vault.mask(text))
+        assert restored == text, f"{text[:60]!r} came back as {restored[:60]!r}"
+
+
+def test_agent_edit_restores_the_note_exactly():
+    """get_note -> mask -> model copies the body into update_note -> unmask_data -> stored note."""
+    body = "Plumber template: call [PHONE_1].\nReal plumber: Dan, 555-0142, dan.okafor@example.com"
+    vault = PiiVault()
+    tool_result = vault.mask_data({"success": True, "title": "Plumber", "body": body})
+    assert "555-0142" not in json.dumps(tool_result), tool_result
+    model_args = {"note_id": "n1", "title": tool_result["title"], "body": tool_result["body"]}
+    stored_args = vault.unmask_data(model_args)
+    assert stored_args["body"] == body, stored_args["body"]
+
+
+# ---------- isolation between requests ----------
+
+def test_concurrent_vaults_do_not_share_placeholders():
+    """Two requests each number their own phone [PHONE_1]; neither may see the other's value."""
+    start = threading.Barrier(2)
+    results = {}
+
+    def request(name: str, phone: str) -> None:
+        vault = PiiVault()
+        start.wait()  # both vaults exist and mask at the same time
+        masked = vault.mask(f"call {phone}")
+        start.wait()
+        results[name] = (masked, vault.unmask("[PHONE_1]"))
+
+    threads = [threading.Thread(target=request, args=("a", "555-0142")),
+               threading.Thread(target=request, args=("b", "555-0199"))]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert results == {"a": ("call [PHONE_1]", "555-0142"), "b": ("call [PHONE_1]", "555-0199")}, results
 
 
 # ---------- patterns ----------
