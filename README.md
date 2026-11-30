@@ -25,7 +25,7 @@ The service runs as two processes. A crashed worker can't hide behind a healthy 
 
 1. **Retrieve.** The question is embedded (`gemini-embedding-2`, 3072 dimensions) and matched against note chunks by cosine distance. In parallel, cortex_app_be runs a Postgres full-text search. Each side returns up to 20 candidates.
 2. **Fuse.** Reciprocal Rank Fusion (k = 60) merges the two lists, so a note that ranks well on either side has a chance.
-3. **Rerank.** A local cross-encoder (`ms-marco-MiniLM-L-6-v2`) scores every candidate chunk against the question. Each note is scored by its best chunk, which becomes its source text, and the top 5 notes are kept.
+3. **Rerank.** A local cross-encoder (`ms-marco-MiniLM-L-6-v2`) scores every chunk of every candidate note against the question, not only the chunks vector search matched. Each note is scored by its best chunk, which becomes its source text, and the top 5 notes are kept.
 4. **Generate.** The model gets the sources labelled `[Source n]` and must cite them, or say it can't answer from the notes. The answer streams back over Server-Sent Events.
 
 Around that pipeline:
@@ -33,7 +33,7 @@ Around that pipeline:
 - **Chunking:** the body is split into 500-token chunks with a 50-token overlap, and the note's title is put at the top of every chunk, so later chunks of a long note still say what they belong to.
 - **Vector index:** HNSW on a `halfvec` cast of the column, because pgvector can't index plain `vector` columns over 2000 dimensions.
 - **Prompt-injection guard:** source text is treated as untrusted data, and instructions inside notes are ignored. The agent's destructive tools never run without human approval.
-- **PII protection:** emails, phone numbers, SSNs, card numbers and IP addresses are swapped for placeholders like `[EMAIL_1]` in everything sent to Gemini (sources, chat history and the question), then swapped back in the streamed answer and in the agent's tool arguments. Gemini never sees them, but the user still gets their own data, and an agent edit can't overwrite a real email with a placeholder.
+- **PII protection:** emails, phone numbers, SSNs, card numbers and IP addresses are swapped for placeholders like `[EMAIL_1]` in everything sent to the chat model (sources, chat history and the question), then swapped back in the streamed answer and in the agent's tool arguments. The chat model never sees them, but the user still gets their own data, and an agent edit can't overwrite a real email with a placeholder. Note text is still sent unmasked to Gemini's embedding API, because the embeddings have to match the real text.
 - **Safety and cost controls:** per-user rate limits (in Redis), an audit log of every LLM call, per-request cost tracking, a semantic cache for repeated questions (15 minutes), and multi-turn chat history.
 - **Agent tools:** `search_notes`, `get_note` and `create_note` run immediately. `update_note`, `delete_note` and `bulk_delete_notes` return a confirmation that the app shows as an approval card.
 
@@ -120,7 +120,7 @@ Each question lists:
 - the notes that should be retrieved,
 - facts the answer must contain,
 - text it must never contain,
-- for the personal-data questions, values that must never be sent to Gemini.
+- for the personal-data questions, values that must never be sent to the chat model.
 
 ### Retrieval
 
@@ -146,7 +146,7 @@ Each question was run 3 times, for 90 answers from `gemini-3.5-flash-lite`. The 
 | Says it can't answer when the notes don't say | 9 / 9 |
 | Never refuses a question the notes do answer | 81 / 81 |
 | Never contains forbidden text, including the injection's canary | 90 / 90 |
-| Never sends the personal data to Gemini | 6 / 6 |
+| Never sends the personal data to the chat model | 6 / 6 |
 | No placeholder like `[EMAIL_1]` left in the answer | 90 / 90 |
 
 89 of the 90 answers pass every check. The one failure was a correct answer that left out its citation, on one of three runs of the same question.
@@ -158,15 +158,16 @@ Two real failures, both written up in [docs/FAILURE_MODES.md](docs/FAILURE_MODES
 | | First run | Now |
 |---|---|---|
 | Long-note questions answered | 0 / 2 | 6 / 6 |
-| Phone number sent to Gemini | yes | no |
+| Phone number sent to the chat model | yes | no |
 | All checks passed | 25 / 30 | 89 / 90 |
 
-- **Long notes (FM-002):** the reranker only saw each note's closest chunk. For the travel journal, that was the opening, not the part with the answer, so the model said it couldn't answer. Retrieval scored 100% throughout, because the right note was always found. Only the answer checks caught it. The fix was to rerank individual chunks.
-- **Personal data (FM-003):** a 7-digit phone number didn't match the redaction pattern and was sent to Gemini. Redaction also hid users' own details from them, and could let the agent overwrite a real email with a placeholder. The fix was to swap values for placeholders and back.
+- **Long notes (FM-002):** the reranker only saw each note's closest chunk. For the travel journal, that was the opening, not the part with the answer, so the model said it couldn't answer. Retrieval scored 100% throughout, because the right note was always found. Only the answer checks caught it. The fix was to rerank chunks instead of notes: every chunk of each candidate note is scored, and the note is judged by its best one.
+- **Personal data (FM-003):** a 7-digit phone number didn't match the redaction pattern and was sent to the chat model. Redaction also hid users' own details from them, and could let the agent overwrite a real email with a placeholder. The fix was to swap values for placeholders and back.
 
 ### Limits
 
 - **The corpus is small and synthetic.** Vector search alone already ranks every expected note first, so these numbers can't show the reranker or keyword search improving which note is found. The reranker's measurable value here is choosing the right part of a long note.
+- **Reranking every chunk costs more as notes get longer.** Here it's about 20 cross-encoder pairs per question (at most 22), but the count grows with the length of each candidate note.
 - **String checks can only confirm listed facts.** They can't judge whether the rest of an answer is accurate or well written.
 - **Answers vary from run to run.** That's why each question runs 3 times.
 - **The evals run by hand against the live Gemini API.** They aren't in CI yet.
