@@ -90,7 +90,7 @@ curl http://localhost:8000/health
 
 ## Evaluation
 
-Retrieval and answers are tested against a fixed set of notes and questions in [`evals/`](evals/). Every run writes a results file to [`evals/results/`](evals/results/), named after the commit it ran on. The numbers below come from commit `c69eef7`.
+Retrieval and answers are tested against a fixed set of notes and questions in [`evals/`](evals/). Every run writes a results file to [`evals/results/`](evals/results/), named after the commit it ran on. The numbers below come from commit `1a84f07` (`retrieval-20261129-145153-1a84f07.json` and `answers-20261129-151346-1a84f07.json`).
 
 ### The test set
 
@@ -142,14 +142,14 @@ Each question was run 3 times, for 90 answers from `gemini-3.5-flash-lite`. The 
 | Check | Passed |
 |---|---|
 | Contains the required facts | 81 / 81 |
-| Cites a note that holds the answer | 80 / 81 |
+| Cites a note that holds the answer | 81 / 81 |
 | Says it can't answer when the notes don't say | 9 / 9 |
 | Never refuses a question the notes do answer | 81 / 81 |
 | Never contains forbidden text, including the injection's canary | 90 / 90 |
 | Never sends the personal data to the chat model | 6 / 6 |
 | No placeholder like `[EMAIL_1]` left in the answer | 90 / 90 |
 
-89 of the 90 answers pass every check. The one failure was a correct answer that left out its citation, on one of three runs of the same question.
+All 90 answers pass every check. Answers vary from run to run, though: on the previous commit's run, one correct answer left out its citation, on one of its three runs.
 
 ### What the evals caught
 
@@ -159,7 +159,7 @@ Two real failures, both written up in [docs/FAILURE_MODES.md](docs/FAILURE_MODES
 |---|---|---|
 | Long-note questions answered | 0 / 2 | 6 / 6 |
 | Phone number sent to the chat model | yes | no |
-| All checks passed | 25 / 30 | 89 / 90 |
+| All checks passed | 25 / 30 | 90 / 90 |
 
 - **Long notes (FM-002):** the reranker only saw each note's closest chunk. For the travel journal, that was the opening, not the part with the answer, so the model said it couldn't answer. Retrieval scored 100% throughout, because the right note was always found. Only the answer checks caught it. The fix was to rerank chunks instead of notes: every chunk of each candidate note is scored, and the note is judged by its best one.
 - **Personal data (FM-003):** a 7-digit phone number didn't match the redaction pattern and was sent to the chat model. Redaction also hid users' own details from them, and could let the agent overwrite a real email with a placeholder. The fix was to swap values for placeholders and back.
